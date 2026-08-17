@@ -1,0 +1,15 @@
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+      "composite": true,
+      "module": "ESNext",
+      "types": ["node", "vitest"],
+      "outDir": "out-tsc/node"
+    },
+    "include": [
+      "electron.vite.config.ts",
+      "src/main/**/*.ts",
+      "src/renderer/shared/preload.ts",
+      "src/shared/**/*.ts"
+    ]
+  }

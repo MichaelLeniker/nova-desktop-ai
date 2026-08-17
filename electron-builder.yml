@@ -1,0 +1,58 @@
+appId: com.nova.desktop
+productName: Nova
+copyright: Copyright © 2026
+directories:
+  buildResources: assets
+  output: dist
+
+files:
+  - out/**
+  - package.json
+  - "node_modules/**"
+  - "!node_modules/.cache/**"
+  - "!node_modules/.bin/**"
+
+asarUnpack:
+  - "node_modules/node-llama-cpp/**"
+  - "node_modules/better-sqlite3/**"
+  - "node_modules/nodejs-whisper/**"
+  - "node_modules/node-record-lpcm16/**"
+
+extraResources:
+  - from: bin/
+    to: bin/
+    filter:
+      - llama-llava-cli
+      - whisper-cli-standalone
+      - "*.dylib"
+  - from: node_modules/nodejs-whisper/cpp/whisper.cpp/models/ggml-base.en.bin
+    to: whisper-models/ggml-base.en.bin
+    - from: assets/tray-icon.png
+    to: tray-icon.png
+
+mac:
+  icon: assets/icon.png
+  category: public.app-category.productivity
+  target:
+    - target: dmg
+      arch:
+        - arm64
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  hardenedRuntime: true
+  gatekeeperAssess: false
+
+dmg:
+  title: Nova
+  background: assets/dmg-background.png
+  window:
+    width: 540
+    height: 380
+  contents:
+    - x: 150
+      y: 190
+      type: file
+    - x: 390
+      y: 190
+      type: link
+      path: /Applications

@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Build output
+out/
+dist/
+out-tsc/
+
+# Temp electron-vite config files
+electron.vite.config.*.mjs
+
+# Large binary files
+*.gguf
+*.bin
+bin/llama-llava-cli
+bin/whisper-cli-standalone
+bin/*.dylib
+
+# Assets too large for GitHub
+assets/dmg-background.png
+assets/dmg-background.svg
+assets/dmg-background.svg.png
+
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Logs
+*.log
+npm-debug.log*
+
+# Misc build artifacts
+*.dmg
+*.blockmap
+aura-app@0.1.0
+
+# Docs that may be large
+docs/
